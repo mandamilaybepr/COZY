@@ -14,8 +14,11 @@
                 <label class="block text-sm text-gray-600 mb-1">
                     Nom d'utilisateur
                 </label>
-                <input type="text" name="username"
-                       class="w-full px-3 py-2 border rounded-md bg-gray-50 focus:outline-none focus:ring-1 focus:ring-gray-400">
+                <input type="text" name="username" value="{{ old('username') }}"
+                       class="w-full px-3 py-2 border rounded-md bg-gray-50 focus:outline-none focus:ring-1 focus:ring-gray-400 @error('username') border-red-500 @enderror">
+                @error('username')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             {{-- Email --}}
@@ -23,8 +26,11 @@
                 <label class="block text-sm text-gray-600 mb-1">
                     Email
                 </label>
-                <input type="text" name="email"
-                       class="w-full px-3 py-2 border rounded-md bg-gray-50 focus:outline-none focus:ring-1 focus:ring-gray-400">
+                <input type="text" name="email" value="{{ old('email') }}"
+                       class="w-full px-3 py-2 border rounded-md bg-gray-50 focus:outline-none focus:ring-1 focus:ring-gray-400 @error('email') border-red-500 @enderror">
+                @error('email')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             {{-- Password --}}
@@ -33,7 +39,10 @@
                     Mot de passe
                 </label>
                 <input type="password" name="password"
-                       class="w-full px-3 py-2 border rounded-md bg-gray-50 focus:outline-none focus:ring-1 focus:ring-gray-400">
+                       class="w-full px-3 py-2 border rounded-md bg-gray-50 focus:outline-none focus:ring-1 focus:ring-gray-400 @error('password') border-red-500 @enderror">
+                @error('password')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             {{-- Confirm Password --}}

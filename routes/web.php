@@ -19,9 +19,11 @@ Route::post('/login', [AuthController::class, 'login']);
 
 Route::middleware('auth')->group(function(){
 Route::get('/dashboard', [DashboardController::class,'index'])->name('dashboard');
+Route::put('/profile/update', [DashboardController::class, 'updateProfile'])->name('profile.update');
 
 //logout
 Route::post('/logout', [AuthController::class,'logout'])->name('logout');
 });
 
-
+//publicationnde l'user
+Route::get('/{user}/posts',[DashboardController::class, 'userPosts'])->name('posts.user');
